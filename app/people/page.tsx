@@ -40,7 +40,7 @@ const ALUMNI: Person[] = [
   { name: "Sarang S", role: "Alumnus", affiliation: "Research Intern @ UMD, SWE Intern @ Cisco", image: "/assets/people/sarang_s.png", href: "https://sarangs.pages.dev/" },
   { name: "Aaron Menezes", role: "Alumnus", affiliation: "Research Intern @ Brown University, Intern @ DeepChem", image: "/assets/people/aaron_menzees.jpg", href: "https://www.linkedin.com/in/aaron-rock-menezes/" },
   { name: "Ankita Vaishnobi Bisoi", role: "Alumnus", affiliation: "SWE Intern @ Google, Intern @ DeepChem", image: "/assets/people/ankita.jpg", href: "https://www.linkedin.com/in/ankita-vaishnobi-bisoi-061385239/" },
-  { name: "Karan Bania", role: "Alumnus, Ex - President", affiliation: "MSML @ CMU", image: "/assets/people/karan.jpg", href: "https://karannb.github.io/" },
+  { name: "Karan Bania", role: "Alumnus, Ex - President", affiliation: "AI Scientist @ Mistral", image: "/assets/people/karan.jpg", href: "https://karannb.github.io/" },
   { name: "Yash Bhisikar", role: "Alumnus, Ex - Vice President", affiliation: "Performance and Research @ e6data. Research Intern @ University of Manchester. Ex DAAD-WISE @ TUD.", image: "/assets/people/yash.jpg", href: "https://yashrb24.github.io/" },
   { name: "Shreyas V", role: "Alumnus", affiliation: "AI Research Scientist @ Mstack Chemicals, Intern @ DeepChem; Research Intern @ Kreiman Lab, Harvard, Krishnaswamy Lab, Yale", image: "/assets/people/shreyasv.png", href: "https://shreyasvinaya.github.io/folio/" },
   { name: "Tejas Agrawal", role: "Alumnus", affiliation: "RF @ PROSE, Microsoft Research; Ex-Research Intern @ CSALT Lab, IIT-B", image: "/assets/people/tejas.jpg", href: "https://tej-55.github.io/" },
