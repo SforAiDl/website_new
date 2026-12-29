@@ -234,6 +234,11 @@ summary:focus-visible {
     --entry-gap: 1.5rem;
     --heading-gap: 1.25rem;
   }
+
+  .page-title,
+  .page-section-title {
+    text-wrap: balance;
+  }
 }
 
 @media (max-width: 380px) {

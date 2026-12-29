@@ -341,6 +341,7 @@
   }
 
   .morePartners {
+    margin-block-start: var(--heading-gap);
     text-align: center;
   }
 
