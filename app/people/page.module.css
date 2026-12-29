@@ -1,114 +1,78 @@
-.main {
-  max-width: var(--max-width);
-  margin: 0 auto;
-  padding: 3rem 4rem 5rem;
-}
-
-.sectionLabel {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  font-size: 1rem;
-  font-weight: 600;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  color: var(--primary);
-  margin-bottom: 2rem;
-}
-
-.alumniLabel {
-  margin-top: 2rem;
-}
-
-.divider {
-  border: 0;
-  border-top: 1px solid var(--border);
-  margin: 4rem 0 2rem 0;
-}
-
-.labelDot {
-  display: inline-block;
-  width: 8px;
-  height: 8px;
-  background-color: var(--accent);
+.directorySection + .directorySection {
+  margin-top: calc(var(--section-spacing) + 0.5rem);
 }
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 2rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+  gap: 2.5rem 2rem;
+  list-style: none;
 }
 
-.cardLink {
-  text-decoration: none;
-  color: inherit;
+.profile {
+  --portrait-size: 6rem;
+  display: grid;
+  grid-template-columns: var(--portrait-size) minmax(0, 1fr);
+  align-items: start;
+  gap: 1rem;
+}
+
+.profileLink {
   display: block;
+  color: inherit;
 }
 
-.cardLink:hover {
+.profileLink:hover {
   opacity: 1;
 }
 
-.card {
-  text-align: center;
-  padding: 1.5rem 1rem;
-  transition: background-color 0.2s ease;
-}
-
-.card:hover {
-  background-color: var(--bg-subtle);
-}
-
-.cardPhoto {
-  width: 160px;
-  height: 160px;
-  margin: 0 auto 1rem;
-  overflow: hidden;
-  background-color: var(--bg-subtle);
-  border: 1px solid var(--border);
-}
-
-.cardPhoto img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.cardName {
-  font-size: 1rem;
-  font-weight: 600;
-  color: var(--primary);
-  margin-bottom: 0.25rem;
-  letter-spacing: -0.02em;
-}
-
-.cardRole {
-  font-size: 0.85rem;
+.profileLink:hover .name,
+.profileLink:focus-visible .name {
   color: var(--accent);
-  font-weight: 500;
-  margin-bottom: 0.4rem;
-  letter-spacing: -0.01em;
+  text-decoration: underline;
 }
 
-.cardAffiliation {
-  font-size: 0.8rem;
+.photo {
+  display: block;
+  width: var(--portrait-size);
+  height: var(--portrait-size);
+  object-fit: cover;
+  background-color: var(--bg-subtle);
+}
+
+.profileText {
+  min-width: 0;
+}
+
+.name {
+  font-size: var(--font-size-medium);
+  font-weight: 600;
+  line-height: var(--line-height-heading);
+  letter-spacing: -0.02em;
+  margin-bottom: 0.25rem;
+}
+
+.role {
+  font-size: var(--font-size-meta);
+  font-weight: 600;
+  color: var(--accent);
+  margin-bottom: 0.25rem;
+  line-height: var(--line-height-small);
+}
+
+.affiliation {
+  font-size: var(--font-size-small);
   color: var(--text-light);
-  line-height: 1.5;
-  letter-spacing: -0.01em;
+  line-height: var(--line-height-small);
+  overflow-wrap: anywhere;
 }
 
-@media (max-width: 768px) {
-  .main {
-    padding: 2rem 1.5rem 3rem;
-  }
-
+@media (max-width: 700px) {
   .grid {
-    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
-    gap: 1rem;
+    row-gap: 2rem;
   }
 
-  .cardPhoto {
-    width: 120px;
-    height: 120px;
+  .profile {
+    --portrait-size: 5.25rem;
   }
 }

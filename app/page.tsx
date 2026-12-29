@@ -1,19 +1,20 @@
 import styles from "./page.module.css";
 import FadeIn from "./_components/FadeIn";
 import HeroReveal from "./_components/HeroReveal";
+import PartnerLogo from "./_components/PartnerLogo";
 
 const PARTNERS = [
-  { src: "/assets/harvard_color_logo.png", alt: "Harvard", style: { transform: "translateY(1px)" } },
-  { src: "/assets/brown_logo_color.png", alt: "Brown", style: { transform: "translateY(-3px)" } },
-  { src: "/assets/mila_logo_color.png", alt: "MILA", height: "85px" },
-  { src: "/assets/google_logo_color.png", alt: "Google", style: { transform: "translateY(6px)" } },
-  { src: "/assets/microsoft_logo_color.png", alt: "Microsoft" },
-  { src: "/assets/mit_logo_color.png", alt: "MIT" },
-  { src: "/assets/adobe_logo_color.png", alt: "Adobe" },
-  { src: "/assets/amazon_logo_color.png", alt: "Amazon", height: "35px", style: { transform: "translateY(7px)" } },
-  { src: "/assets/inria_logo_color.png", alt: "INRIA", style: { transform: "translateY(-2px)" } },
-  { src: "/assets/cmu_logo_color.png", alt: "CMU" },
-  { src: "/assets/yale_logo_color.png", alt: "Yale" },
+  { src: "/assets/harvard_color_logo.png", alt: "Harvard", href: "https://www.harvard.edu/" },
+  { src: "/assets/brown_logo_color.png", alt: "Brown", href: "https://www.brown.edu/" },
+  { src: "/assets/mila_logo_color.png", alt: "MILA", href: "https://mila.quebec/en", height: "64px" },
+  { src: "/assets/google_logo_color.png", alt: "Google", href: "https://about.google/" },
+  { src: "/assets/microsoft_logo_color.png", alt: "Microsoft", href: "https://www.microsoft.com/" },
+  { src: "/assets/mit_logo_color.png", alt: "MIT", href: "https://www.mit.edu/" },
+  { src: "/assets/adobe_logo_color.png", alt: "Adobe", href: "https://www.adobe.com/" },
+  { src: "/assets/amazon_logo_color.png", alt: "Amazon", href: "https://www.aboutamazon.com/", height: "32px" },
+  { src: "/assets/inria_logo_color.png", alt: "INRIA", href: "https://www.inria.fr/en" },
+  { src: "/assets/cmu_logo_color.png", alt: "CMU", href: "https://www.cmu.edu/" },
+  { src: "/assets/yale_logo_color.png", alt: "Yale", href: "https://www.yale.edu/" },
 ];
 
 const NEWS_ITEMS = [
@@ -108,14 +109,27 @@ const NEWS_ITEMS = [
 ];
 
 const GOALS = [
-  { num: "1", text: "Inculcate the spirit of research in Indian universities" },
-  { num: "2", text: "Form an extensive alumni network of researchers in AI and deep learning" },
-  { num: "3", text: "Collaborate with industry and research labs on cutting-edge research" },
+  "Inculcate the spirit of research in Indian universities",
+  "Form an extensive alumni network of researchers in AI and deep learning",
+  "Collaborate with industry and research labs on cutting-edge research",
 ];
+
+function NewsList({ items }: { items: typeof NEWS_ITEMS }) {
+  return (
+    <ul className={styles.newsList} role="list">
+      {items.map((item) => (
+        <li className={styles.newsItem} key={`${item.date}-${item.content}`}>
+          <span className={styles.newsDate}>{item.date}</span>
+          <p className={styles.newsContent} dangerouslySetInnerHTML={{ __html: item.content }} />
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 export default function HomePage() {
   return (
-    <>
+    <main>
       {/* Alert Banner */}
       {/* <div className={styles.alert} id="alert-banner">
         <div className={styles.alertContent}>
@@ -127,108 +141,75 @@ export default function HomePage() {
         </div>
       </div> */}
 
-      {/* Hero */}
-      <section className={styles.hero} id="hero-section">
-        <HeroReveal />
-        <div className={styles.heroGrid}>
-          <div className={styles.heroTop}>
-            <FadeIn>
-              <h1 className={styles.heroTitle}>
-                <span className={styles.highlightLetter}>S</span><img src="/assets/logo_dark.png" alt="o" className={styles.inlineLogo} />ciety for<br />
-                <span className={styles.highlightLetter}>A</span>rtificial <span style={{ whiteSpace: "nowrap" }}><span className={`${styles.highlightLetter} ${styles.highlightI}`}><span className={styles.letterI}>I</span><span className={styles.letterSmallI}>i</span></span>ntelligence</span><br />
-                and <span className={styles.highlightLetter}>D</span>eep <span className={styles.highlightLetter}>L</span>earning
-              </h1>
-            </FadeIn>
+      <div className={styles.intro}>
+        <section className={styles.hero} id="hero-section">
+          <HeroReveal />
+          <div className={styles.heroGrid}>
+            <div className={styles.heroTop}>
+              <FadeIn>
+                <h1 className={styles.heroTitle} aria-label="Society for Artificial Intelligence and Deep Learning">
+                  <span className={styles.highlightLetter}>S</span><img src="/assets/logo_dark.png" alt="o" className={styles.inlineLogo} />ciety for<br />
+                  <span className={styles.highlightLetter}>A</span>rtificial <span style={{ whiteSpace: "nowrap" }}><span className={`${styles.highlightLetter} ${styles.highlightI}`}><span className={styles.letterI}>I</span><span className={styles.letterSmallI}>i</span></span>ntelligence</span><br />
+                  and <span className={styles.highlightLetter}>D</span>eep <span className={styles.highlightLetter}>L</span>earning
+                </h1>
+              </FadeIn>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Mission */}
-      <section className={styles.mission} id="mission-section">
-        <div className={styles.missionInner}>
-          <div className={styles.missionHeader}>
+        <section className={styles.mission} id="mission-section">
+          <div className={styles.missionInner}>
             <FadeIn>
-              <div className={styles.sectionLabel}>
-                <span className={styles.labelDot} />
-                ABOUT US
-              </div>
+              <h2 className="page-section-title">About us</h2>
               <p className={styles.missionText}>
-                We are a student-run, non-profit, professional group of motivated undergraduate individuals
-                based out of BITS Pilani, working on research and application of Artificial
-                Intelligence and Deep Learning. Our goal is to:
+                We are a student-run, non-profit group of undergraduates at BITS Pilani,
+                working on research and applications in artificial intelligence and deep learning.
               </p>
             </FadeIn>
+            <FadeIn delay={100}>
+              <h3 className="page-section-title">Our goals</h3>
+              <ol className={styles.goalsList}>
+                {GOALS.map((goal) => (
+                  <li key={goal}>{goal}</li>
+                ))}
+              </ol>
+            </FadeIn>
           </div>
-          <div className={styles.goalsGrid}>
-            {GOALS.map((g, i) => (
-              <FadeIn key={g.num} delay={100 + i * 100}>
-                <div className={`${styles.goalCard} ${i === GOALS.length - 1 ? styles.goalCardLast : ""}`}>
-                  <span className={styles.goalNumber}>{g.num}</span>
-                  <p className={styles.goalText}>{g.text}</p>
-                </div>
-              </FadeIn>
-            ))}
-          </div>
-        </div>
-      </section>
+        </section>
+      </div>
 
-      {/* Marquee */}
-      <section className={styles.marqueeSection} id="partners-section">
+      {/* Collaborations */}
+      <section id="partners-section">
         <FadeIn>
-          <div className={styles.marqueeContainer}>
-            <div className={styles.sectionLabel} style={{ marginBottom: "1.5rem" }}>
-              <span className={styles.labelDot} />
-              Our members have collaborated with:
-            </div>
-            <section className={styles.marquee} id="partners-marquee">
-              <div className={styles.track}>
-                <div className={styles.trackContent}>
-                  {[...PARTNERS, ...PARTNERS].map((p, i) => (
-                    <img
-                      key={i}
-                      src={p.src}
-                      alt={p.alt}
-                      style={{
-                        ...(p.height ? { height: p.height } : {}),
-                        ...(p.style || {})
-                      }}
-                    />
-                  ))}
-                </div>
-              </div>
-            </section>
+          <div className={`${styles.partnersInner} section-divider`}>
+            <h2 className="page-section-title">Our members have collaborated with</h2>
+            <ul className={styles.partnersList} id="partners-marquee" role="list">
+              {PARTNERS.map((partner) => (
+                <li key={partner.src}>
+                  <PartnerLogo {...partner} />
+                </li>
+              ))}
+            </ul>
+            <p className={styles.morePartners}>and more</p>
           </div>
         </FadeIn>
       </section>
 
       {/* News */}
-      <section className={styles.newsSection} id="news-section">
-        <div className={styles.newsInner}>
-          <div className={styles.newsSidebar}>
-            <FadeIn>
-              <div className={styles.sectionLabel}>
-                <span className={styles.labelDot} />
-                NEWS
-              </div>
-            </FadeIn>
-          </div>
-          <div className={styles.newsList}>
-            <FadeIn delay={100}>
-              <div className={styles.newsScroll}>
-                {NEWS_ITEMS.map((item, i) => (
-                  <div key={i} className={styles.newsItem}>
-                    <div className={styles.newsDate}>{item.date}</div>
-                    <div
-                      className={styles.newsContent}
-                      dangerouslySetInnerHTML={{ __html: item.content }}
-                    />
-                  </div>
-                ))}
-              </div>
-            </FadeIn>
-          </div>
+      <section id="news-section">
+        <div className={`${styles.newsInner} section-divider`}>
+          <FadeIn>
+            <h2 className="page-section-title">News</h2>
+          </FadeIn>
+          <FadeIn delay={100}>
+            <NewsList items={NEWS_ITEMS.slice(0, 8)} />
+            <details className={styles.newsArchive}>
+              <summary>Earlier news</summary>
+              <NewsList items={NEWS_ITEMS.slice(8)} />
+            </details>
+          </FadeIn>
         </div>
       </section>
-    </>
+    </main>
   );
 }

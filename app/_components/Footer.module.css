@@ -1,34 +1,64 @@
 .footer {
   background-color: var(--bg-subtle);
-  padding: 2rem 4rem;
-  border-top: 1px solid var(--border);
+  border-block-start: 1px solid var(--border);
 }
 
-.icons {
+.footerInner {
   display: flex;
-  flex-direction: row;
-  gap: 1.5rem;
-  justify-content: center;
+  justify-content: space-between;
   align-items: center;
-}
-
-.icons img {
-  width: 36px;
-  height: 36px;
-  opacity: 0.5;
-  transition: opacity 0.2s ease, filter 0.2s ease;
-  filter: grayscale(100%);
-}
-
-.icons a:hover img {
-  opacity: 1;
-  filter: grayscale(0%);
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: var(--entry-gap) var(--page-gutter);
 }
 
 .copy {
-  margin-top: 0.8rem;
-  text-align: center;
   color: var(--text-light);
-  font-size: 0.9rem;
-  letter-spacing: -0.01em;
+  font-size: var(--font-size-meta);
+  line-height: var(--line-height-small);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.25rem;
+}
+
+.links a {
+  display: flex;
+  align-items: center;
+}
+
+.links a:hover {
+  opacity: 1;
+}
+
+.links img {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+  opacity: 0.5;
+  filter: grayscale(100%);
+  transition: opacity 0.2s ease, filter 0.2s ease;
+}
+
+.links a:hover img,
+.links a:focus-visible img {
+  opacity: 1;
+  filter: none;
+}
+
+@media (max-width: 768px) {
+  .links {
+    gap: 0.25rem 0.5rem;
+  }
+
+  .links a {
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+  }
 }

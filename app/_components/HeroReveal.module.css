@@ -3,11 +3,12 @@
   top: 0;
   left: 0;
   width: 100%;
-  height: calc(100% + 15rem); /* Extend into the mission section */
+  height: calc(100% + 5rem);
   z-index: 0;
   overflow: hidden;
-  mask-image: linear-gradient(to bottom, black 65%, transparent 100%);
-  -webkit-mask-image: linear-gradient(to bottom, black 65%, transparent 100%);
+  mask-image: linear-gradient(to bottom, black 55%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, black 55%, transparent 100%);
+  pointer-events: none;
 }
 
 /* Muted base — always visible, desaturated and dimmed */
@@ -22,5 +23,11 @@
   background-size: cover;
   background-position: center;
   transform: scaleY(-1);
-  opacity: 0.35;
+  opacity: 0.25;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gifBase {
+    display: none;
+  }
 }

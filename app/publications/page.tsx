@@ -1,8 +1,4 @@
-"use client";
-
-import { useState } from "react";
 import styles from "./page.module.css";
-import FadeIn from "../_components/FadeIn";
 
 interface Publication {
   citation: string;
@@ -60,82 +56,45 @@ const PREPRINTS: Publication[] = [
   { citation: 'Megh Thakkar, <b>Vishwa Shah</b>, Ramit Sawhney and Debdoot Mukherjee (2021). <b><u>Sequence Mixup for Zero-Shot Cross-Lingual Part-Of-Speech Tagging</u></b> [Extended Abstract, MRL Workshop, EMNLP 2021]', abstract: 'There have been efforts in cross-lingual transfer learning for various tasks. We present an approach utilizing an interpolative data augmentation method, Mixup, to improve the generalizability of models for part-of-speech tagging trained on a source language, improving its performance on unseen target languages. Through experiments on ten languages with diverse structures and language roots, we put forward its applicability for downstream zeroshot cross-lingual tasks.' },
 ];
 
-function PaperCard({ pub }: { pub: Publication }) {
-  const [open, setOpen] = useState(false);
-  const hasAbstract = !!pub.abstract;
-
+function PaperEntry({ pub }: { pub: Publication }) {
   return (
-    <div className={`${styles.paper} ${open ? styles.paperOpen : ""}`}>
-      <div
-        className={`${styles.paperTop} ${hasAbstract ? styles.paperClickable : ""}`}
-        onClick={(e) => {
-          if (!hasAbstract) return;
-          // Don't toggle if user clicked an actual link
-          if ((e.target as HTMLElement).tagName === "A") return;
-          setOpen(!open);
-        }}
-        role={hasAbstract ? "button" : undefined}
-        tabIndex={hasAbstract ? 0 : undefined}
-        onKeyDown={(e) => {
-          if (hasAbstract && (e.key === "Enter" || e.key === " ")) {
-            e.preventDefault();
-            setOpen(!open);
-          }
-        }}
-      >
-        <div
-          className={styles.paperCitation}
-          dangerouslySetInnerHTML={{ __html: pub.citation }}
-        />
-        {hasAbstract && (
-          <span className={styles.toggleIcon}>
-            {open ? "▲" : "▼"}
-          </span>
-        )}
-      </div>
-      <div className={`${styles.abstractWrapper} ${open && pub.abstract ? styles.open : ""}`}>
-        <div className={styles.abstractInner}>
-          <div className={styles.abstract}>
-            <div className={styles.abstractTitle}>Abstract</div>
-            <p>{pub.abstract}</p>
-          </div>
-        </div>
-      </div>
-    </div>
+    <article className={styles.paper}>
+      <p
+        className={styles.paperCitation}
+        dangerouslySetInnerHTML={{ __html: pub.citation }}
+      />
+      {pub.abstract && (
+        <details className={styles.abstractDisclosure}>
+          <summary>Abstract</summary>
+          <p className={styles.abstract}>{pub.abstract}</p>
+        </details>
+      )}
+    </article>
   );
 }
 
 export default function PublicationsPage() {
   return (
-    <main className={styles.main}>
-      <FadeIn>
-        <div className={`${styles.sectionLabel} ${styles.hasTooltip}`}>
-          <span className={styles.labelDot} />
-          PUBLICATIONS
-          <span className={styles.tooltip}>
-            Note: This is a non-exhaustive list of publications authored by members during their time at SAiDL.
-          </span>
-        </div>
-      </FadeIn>
+    <main className="content-page">
+      <header className={styles.pageHeader}>
+        <h1 className="page-title">Publications</h1>
+        <p className={styles.note}>This is a non-exhaustive list of publications authored by members during their time at SAiDL.</p>
+      </header>
 
-      <div className={styles.list}>
-        {PUBLICATIONS.map((pub, i) => (
-          <PaperCard key={i} pub={pub} />
+      <section className={styles.publicationsList} aria-label="Publications">
+        {PUBLICATIONS.map((pub) => (
+          <PaperEntry key={pub.citation} pub={pub} />
         ))}
-      </div>
+      </section>
 
-      <FadeIn>
-        <div className={`${styles.sectionLabel} ${styles.preprintLabel}`}>
-          <span className={styles.labelDot} />
-          PREPRINTS
+      <section className={styles.preprints}>
+        <h2 className="page-section-title">Preprints</h2>
+        <div className={styles.publicationsList}>
+          {PREPRINTS.map((pub) => (
+            <PaperEntry key={pub.citation} pub={pub} />
+          ))}
         </div>
-      </FadeIn>
-
-      <div className={styles.list}>
-        {PREPRINTS.map((pub, i) => (
-          <PaperCard key={i} pub={pub} />
-        ))}
-      </div>
+      </section>
     </main>
   );
 }

@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import styles from "./page.module.css";
-import FadeIn from "../_components/FadeIn";
 
 export const metadata: Metadata = {
   title: "Projects",
@@ -111,39 +110,29 @@ const PROJECTS = [
 
 export default function ProjectsPage() {
   return (
-    <main className={styles.main}>
-      <FadeIn>
-        <div className={styles.sectionLabel}>
-          <span className={styles.labelDot} />
-          PROJECTS
-        </div>
-      </FadeIn>
+    <main className="content-page">
+      <h1 className="page-title">Projects</h1>
 
-      <div className={styles.grid}>
-        {PROJECTS.map((project, i) => (
-          <FadeIn key={i} delay={i * 50}>
-            <article className={styles.card}>
-              <div className={`${styles.cardImage} ${project.isLogo ? styles.cardImageLogo : ""}`}>
-                <img src={project.image} alt={project.title} />
-              </div>
-              <div className={styles.cardBody}>
-                <h3 className={styles.cardTitle}>{project.title}</h3>
-                <div 
-                  className={styles.cardDesc} 
-                  dangerouslySetInnerHTML={{ __html: project.description }} 
-                />
-                {project.links.length > 0 && (
-                  <div className={styles.cardLinks}>
-                    {project.links.map((link) => (
-                      <a key={link.label} href={link.href} target="_blank" rel="noopener noreferrer">
-                        [{link.label}]
-                      </a>
-                    ))}
-                  </div>
-                )}
-              </div>
-            </article>
-          </FadeIn>
+      <div className={styles.projects}>
+        {PROJECTS.map((project) => (
+          <article key={project.title} className={styles.project}>
+            <h2 className={styles.title}>{project.title}</h2>
+            {!project.isLogo && (
+              <img className={styles.image} src={project.image} alt={project.title} loading="lazy" />
+            )}
+            <div className={styles.content}>
+              <p className={styles.description} dangerouslySetInnerHTML={{ __html: project.description }} />
+              {project.links.length > 0 && (
+                <div className={styles.links}>
+                  {project.links.map((link) => (
+                    <a key={link.label} href={link.href} target="_blank" rel="noopener noreferrer">
+                      [{link.label}]
+                    </a>
+                  ))}
+                </div>
+              )}
+            </div>
+          </article>
         ))}
       </div>
     </main>

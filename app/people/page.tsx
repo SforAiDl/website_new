@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import styles from "./page.module.css";
-import FadeIn from "../_components/FadeIn";
 
 export const metadata: Metadata = {
   title: "People",
@@ -82,27 +81,32 @@ const ALUMNI: Person[] = [
   { name: "Pranav Garg", role: "Alumnus, Ex - President, Co-Founder", affiliation: "SDE @ AWS", image: "/assets/people/pranav2.jpeg", href: "https://pranavgarg.in/" },
 ];
 
-function PersonCard({ person }: { person: Person }) {
+function PersonProfile({ person }: { person: Person }) {
+  const role = person.role.replace(/^Alumnus, /, "").replace("Ex - ", "Former ");
   const inner = (
-    <div className={styles.card}>
-      <div className={styles.cardPhoto}>
-        <img
-          src={person.image}
-          alt={person.name}
-          style={person.imagePosition ? { objectPosition: person.imagePosition } : undefined}
-        />
+    <div className={styles.profile}>
+      <img
+        className={styles.photo}
+        src={person.image}
+        alt=""
+        loading="lazy"
+        style={person.imagePosition ? { objectPosition: person.imagePosition } : undefined}
+      />
+      <div className={styles.profileText}>
+        <h3 className={styles.name}>{person.name}</h3>
+        {role !== "Member" && role !== "Alumnus" && (
+          <p className={styles.role}>{role}</p>
+        )}
+        {person.affiliation && (
+          <p className={styles.affiliation}>{person.affiliation}</p>
+        )}
       </div>
-      <h3 className={styles.cardName}>{person.name}</h3>
-      <div className={styles.cardRole}>{person.role}</div>
-      {person.affiliation && (
-        <div className={styles.cardAffiliation}>{person.affiliation}</div>
-      )}
     </div>
   );
 
   if (person.href) {
     return (
-      <a href={person.href} target="_blank" rel="noopener noreferrer" className={styles.cardLink}>
+      <a href={person.href} target="_blank" rel="noopener noreferrer" className={styles.profileLink}>
         {inner}
       </a>
     );
@@ -113,37 +117,25 @@ function PersonCard({ person }: { person: Person }) {
 
 export default function PeoplePage() {
   return (
-    <main className={styles.main}>
-      <FadeIn>
-        <div className={styles.sectionLabel}>
-          <span className={styles.labelDot} />
-          CURRENT MEMBERS
-        </div>
-      </FadeIn>
+    <main className="content-page">
+      <h1 className="page-title">People</h1>
+      <section className={styles.directorySection}>
+        <h2 className="page-section-title">Current members</h2>
+        <ul className={styles.grid} role="list">
+          {MEMBERS.map((person) => (
+            <li key={person.name}><PersonProfile person={person} /></li>
+          ))}
+        </ul>
+      </section>
 
-      <div className={styles.grid}>
-        {MEMBERS.map((person, i) => (
-          <FadeIn key={i} delay={i * 30}>
-            <PersonCard person={person} />
-          </FadeIn>
-        ))}
-      </div>
-
-      <FadeIn>
-        <hr className={styles.divider} />
-        <div className={`${styles.sectionLabel} ${styles.alumniLabel}`}>
-          <span className={styles.labelDot} />
-          ALUMNI
-        </div>
-      </FadeIn>
-
-      <div className={styles.grid}>
-        {ALUMNI.map((person, i) => (
-          <FadeIn key={i} delay={i * 20}>
-            <PersonCard person={person} />
-          </FadeIn>
-        ))}
-      </div>
+      <section className={styles.directorySection}>
+        <h2 className="page-section-title">Alumni</h2>
+        <ul className={styles.grid} role="list">
+          {ALUMNI.map((person) => (
+            <li key={person.name}><PersonProfile person={person} /></li>
+          ))}
+        </ul>
+      </section>
     </main>
   );
 }

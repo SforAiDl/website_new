@@ -19,9 +19,25 @@
   --bg: #ffffff;
   --bg-subtle: #f9fafb;
   --font-sans: var(--font-dm-sans), -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-serif: var(--font-dm-serif), Georgia, 'Times New Roman', serif;
+  --font-size-body: 1.0625rem;
+  --font-size-medium: 1.125rem;
+  --font-size-small: 0.9375rem;
+  --font-size-meta: 0.875rem;
+  --line-height-body: 1.7;
+  --line-height-heading: 1.4;
+  --line-height-small: 1.5;
   --max-width: 1200px;
-  --header-height: 64px;
+  --list-width: 960px;
+  --reading-width: 78ch;
+  --page-gutter: 4rem;
+  --page-padding-top: 2.5rem;
+  --page-padding-bottom: 5rem;
+  --page-heading-gap: 1.75rem;
+  --section-spacing: 3rem;
+  --heading-gap: 1.5rem;
+  --entry-gap: 2rem;
+  --list-gap: 0.75rem;
+  --header-height: 72px;
 }
 
 html {
@@ -31,9 +47,13 @@ html {
 }
 
 body {
+  display: flex;
+  flex-direction: column;
+  min-block-size: 100vh;
+  min-block-size: 100dvh;
   font-family: var(--font-sans);
-  font-size: 17px;
-  line-height: 1.6;
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
   color: var(--text);
   background-color: var(--bg);
   font-weight: 400;
@@ -51,10 +71,67 @@ h3,
 h4,
 h5,
 h6 {
-  font-family: var(--font-sans);
   color: var(--primary);
   font-weight: 500;
   letter-spacing: -0.03em;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+.content-page {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: var(--page-padding-top) var(--page-gutter) var(--page-padding-bottom);
+}
+
+.page-title {
+  font-size: clamp(1.75rem, 3vw, 2.125rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  margin-bottom: var(--page-heading-gap);
+}
+
+.page-section-title {
+  font-size: 1.35rem;
+  font-weight: 600;
+  line-height: var(--line-height-heading);
+  letter-spacing: -0.02em;
+  margin-bottom: var(--heading-gap);
+}
+
+.section-divider,
+.content-page section + section {
+  position: relative;
+}
+
+.section-divider::before,
+.content-page section + section::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  block-size: 1px;
+  background-color: var(--border);
+}
+
+.section-divider::before {
+  inset-inline: var(--page-gutter);
+}
+
+.content-page section + section {
+  padding-block-start: var(--heading-gap);
+}
+
+.content-page article + article {
+  margin-block-start: var(--heading-gap);
+  padding-block-start: var(--heading-gap);
+  border-block-start: 1px solid var(--border);
 }
 
 a {
@@ -63,8 +140,20 @@ a {
   transition: opacity 0.2s ease;
 }
 
+a,
+summary {
+  text-underline-offset: 0.18em;
+}
+
 a:hover {
   opacity: 0.7;
+}
+
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
 }
 
 /* ── Scrollbar ── */
@@ -82,17 +171,6 @@ a:hover {
 
 ::-webkit-scrollbar-thumb:hover {
   background: var(--text-light);
-}
-
-/* ── Marquee Animation ── */
-@keyframes marquee {
-  from {
-    transform: translateX(0);
-  }
-
-  to {
-    transform: translateX(-50%);
-  }
 }
 
 /* ── Fade In Animation ── */
@@ -139,9 +217,28 @@ a:hover {
 }
 
 /* ── Responsive base ── */
+@media (max-width: 1024px) {
+  :root {
+    --page-gutter: 2.5rem;
+  }
+}
+
 @media (max-width: 768px) {
-  body {
-    font-size: 16px;
+  :root {
+    --font-size-body: 1rem;
+    --page-gutter: 1.5rem;
+    --page-padding-top: 2rem;
+    --page-padding-bottom: 3rem;
+    --page-heading-gap: 1.5rem;
+    --section-spacing: 2.5rem;
+    --entry-gap: 1.5rem;
+    --heading-gap: 1.25rem;
+  }
+}
+
+@media (max-width: 380px) {
+  :root {
+    --page-gutter: 1.25rem;
   }
 }
 
@@ -149,14 +246,23 @@ a:hover {
 @keyframes pageFadeIn {
   from {
     opacity: 0;
-    transform: translateY(4px);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
   }
 }
 
 .page-transition {
-  animation: pageFadeIn 0.3s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  flex: 1;
+  animation: pageFadeIn 0.2s ease forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .page-transition {
+    animation: none;
+  }
 }

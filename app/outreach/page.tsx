@@ -1,8 +1,4 @@
-"use client";
-
-import { useState } from "react";
 import styles from "./page.module.css";
-import FadeIn from "../_components/FadeIn";
 
 interface OutreachItem {
   title: string;
@@ -99,52 +95,32 @@ const OUTREACH_DATA: YearSection[] = [
   },
 ];
 
-function AccordionItem({ item }: { item: OutreachItem }) {
-  const [open, setOpen] = useState(false);
-
+function OutreachEntry({ item }: { item: OutreachItem }) {
   return (
-    <div className={`${styles.item} ${open ? styles.itemOpen : ""}`}>
-      <button
-        className={styles.itemHeader}
-        onClick={() => setOpen(!open)}
-        aria-expanded={open}
-      >
-        <span className={styles.itemTitle}>{item.title}</span>
-        <span className={styles.icon}>{open ? "▲" : "▼"}</span>
-      </button>
-      <div className={`${styles.detailsWrapper} ${open ? styles.open : ""}`}>
-        <div className={styles.detailsInner}>
-          <div className={styles.itemDetails}>
-            <div dangerouslySetInnerHTML={{ __html: item.details }} />
-          </div>
-        </div>
-      </div>
-    </div>
+    <details className={styles.item}>
+      <summary>{item.title}</summary>
+      <p className={styles.itemDetails} dangerouslySetInnerHTML={{ __html: item.details }} />
+    </details>
   );
 }
 
 export default function OutreachPage() {
   return (
-    <main className={styles.main}>
-      <FadeIn>
-        <div className={styles.sectionLabel}>
-          <span className={styles.labelDot} />
-          OUTREACH
-        </div>
-      </FadeIn>
+    <main className="content-page">
+      <h1 className="page-title">Outreach</h1>
 
-      {OUTREACH_DATA.map((section) => (
-        <FadeIn key={section.year}>
-          <section className={styles.yearSection}>
-            <h3 className={styles.yearTitle}>{section.year}</h3>
+      <div className={styles.archive}>
+        {OUTREACH_DATA.map((section) => (
+          <section className={styles.yearSection} key={section.year}>
+            <h2 className="page-section-title">{section.year}</h2>
             <div className={styles.yearItems}>
-              {section.items.map((item, i) => (
-                <AccordionItem key={i} item={item} />
+              {section.items.map((item) => (
+                <OutreachEntry key={item.title} item={item} />
               ))}
             </div>
           </section>
-        </FadeIn>
-      ))}
+        ))}
+      </div>
     </main>
   );
 }
