@@ -301,23 +301,35 @@
 
 @media (max-width: 768px) {
   .intro {
-    min-height: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .hero {
+    display: grid;
+    align-items: center;
+    flex: 1;
   }
 
   .heroGrid {
-    padding: 2.5rem var(--page-gutter) 1.5rem;
+    padding: 2.5rem var(--page-gutter) 1.25rem;
     container-type: inline-size;
   }
 
   .heroTitle {
-    font-size: clamp(1.75rem, 8.5vw, 3rem);
-    font-size: clamp(1.75rem, 10.25cqi, 3rem);
+    font-size: clamp(1.75rem, 9.5vw, 3rem);
+    font-size: clamp(1.75rem, 11.3cqi, 3rem);
   }
 
   .missionInner {
     grid-template-columns: 1fr;
-    padding-block-start: 1.5rem;
-    gap: var(--entry-gap);
+    padding-block: 1rem calc(var(--page-gutter) + var(--list-gap));
+    gap: var(--heading-gap);
+  }
+
+  .missionInner h2,
+  .missionInner h3 {
+    margin-block-end: var(--list-gap);
   }
 
   .partnersList {
@@ -326,6 +338,10 @@
 
   .partnersList li {
     flex-basis: calc((100% - 3rem) / 3);
+  }
+
+  .morePartners {
+    text-align: center;
   }
 
   .newsInner {
@@ -347,6 +363,22 @@
 @media (max-width: 420px) {
   .partnersList li {
     flex-basis: calc((100% - 1.5rem) / 2);
+  }
+}
+
+@media (max-width: 380px) and (max-height: 760px) {
+  .heroGrid {
+    padding-block: 1rem 0.75rem;
+  }
+
+  .missionInner {
+    padding-block-start: 0.75rem;
+    gap: var(--list-gap);
+  }
+
+  .missionText,
+  .goalsList {
+    font-size: var(--font-size-body);
   }
 }
 

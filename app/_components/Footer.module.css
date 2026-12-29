@@ -52,7 +52,13 @@
 }
 
 @media (max-width: 768px) {
+  .footerInner {
+    flex-direction: column;
+    text-align: center;
+  }
+
   .links {
+    justify-content: center;
     gap: 0.25rem 0.5rem;
   }
 

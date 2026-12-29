@@ -83,7 +83,7 @@
   left: 4px;
   right: 4px;
   height: 2px;
-  background-color: var(--primary);
+  background-color: var(--accent);
   transition: transform 0.2s ease, top 0.2s ease;
 }
 
@@ -158,6 +158,10 @@
     display: block;
     padding-block: 0.65rem;
     font-size: 1.1rem;
+  }
+
+  .nav a + a {
+    border-block-start: 1px solid var(--border);
   }
 }
 
