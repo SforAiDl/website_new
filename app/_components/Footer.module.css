@@ -36,19 +36,30 @@
   opacity: 1;
 }
 
-.links img {
+.icon {
   width: 28px;
   height: 28px;
-  object-fit: contain;
+  background-color: #000;
+  -webkit-mask: var(--social-icon) center / contain no-repeat;
+  mask: var(--social-icon) center / contain no-repeat;
   opacity: 0.5;
-  filter: grayscale(100%);
-  transition: opacity 0.2s ease, filter 0.2s ease;
+  transition: opacity 0.2s ease, background-color 0.2s ease;
 }
 
-.links a:hover img,
-.links a:focus-visible img {
+.links a:hover .icon,
+.links a:focus-visible .icon {
+  background-color: var(--social-color);
   opacity: 1;
-  filter: none;
+}
+
+@media (forced-colors: active) {
+  .icon,
+  .links a:hover .icon,
+  .links a:focus-visible .icon {
+    forced-color-adjust: none;
+    background-color: LinkText;
+    opacity: 1;
+  }
 }
 
 @media (max-width: 768px) {
