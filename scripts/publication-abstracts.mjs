@@ -52,13 +52,12 @@ function decodeAbstract(index) {
 }
 
 export async function importAbstract(publication, work) {
-  const abstractSource = { url: publication.url };
   try {
     const abstract = decodeAbstract(work.abstract_inverted_index);
     const licenseUrl = abstract && await abstractLicense(work);
-    if (licenseUrl) return { abstract, abstractSource: { ...abstractSource, licenseUrl } };
+    if (licenseUrl) return { abstract, abstractLicenseUrl: licenseUrl };
   } catch (error) {
     console.warn(`Abstract lookup for ${publication.id} failed: ${error.message}`);
   }
-  return { abstractSource };
+  return {};
 }

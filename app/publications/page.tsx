@@ -11,13 +11,15 @@ interface ReviewedPublication {
   venue: string | null;
   kind: string;
   abstract?: string;
-  abstractSource?: { url: string; licenseUrl?: string };
+  abstractLicenseUrl?: string;
+  summary?: string;
 }
 
 const reviewedPublications: ReviewedPublication[] = reviewed.publications;
 
 function PaperEntry({ pub }: { pub: Publication | ReviewedPublication }) {
-  const abstractSource = "abstractSource" in pub ? pub.abstractSource : undefined;
+  const summary = "summary" in pub ? pub.summary : undefined;
+  const licenseUrl = "abstractLicenseUrl" in pub ? pub.abstractLicenseUrl : undefined;
 
   return (
     <article className={styles.paper}>
@@ -39,24 +41,16 @@ function PaperEntry({ pub }: { pub: Publication | ReviewedPublication }) {
           {pub.venue && ` (${pub.venue})`}
         </p>
       )}
-      {(pub.abstract || abstractSource) && (
+      {(pub.abstract || summary) && (
         <details className={styles.abstractDisclosure}>
-          <summary>Abstract</summary>
-          {abstractSource ? (
+          <summary>{pub.abstract ? "Abstract" : "Summary"}</summary>
+          {licenseUrl ? (
             <div className={styles.abstract}>
-              {pub.abstract && <p>{pub.abstract}</p>}
-              <p>
-                <a href={abstractSource.url}>{pub.abstract ? "Source abstract" : "Read the abstract at the source"}</a>
-                {abstractSource.licenseUrl && (
-                  <>
-                    {" · "}
-                    <a href={abstractSource.licenseUrl}>Creative Commons license</a>
-                  </>
-                )}
-              </p>
+              <p>{pub.abstract}</p>
+              <p><small>Abstract license {licenseUrl}</small></p>
             </div>
           ) : (
-            <p className={styles.abstract}>{pub.abstract}</p>
+            <p className={styles.abstract}>{pub.abstract ?? summary}</p>
           )}
         </details>
       )}
