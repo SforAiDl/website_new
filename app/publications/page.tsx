@@ -11,11 +11,14 @@ interface ReviewedPublication {
   venue: string | null;
   kind: string;
   abstract?: string;
+  abstractSource?: { url: string; licenseUrl?: string };
 }
 
 const reviewedPublications: ReviewedPublication[] = reviewed.publications;
 
 function PaperEntry({ pub }: { pub: Publication | ReviewedPublication }) {
+  const abstractSource = "abstractSource" in pub ? pub.abstractSource : undefined;
+
   return (
     <article className={styles.paper}>
       {"citation" in pub ? (
@@ -36,10 +39,25 @@ function PaperEntry({ pub }: { pub: Publication | ReviewedPublication }) {
           {pub.venue && ` (${pub.venue})`}
         </p>
       )}
-      {pub.abstract && (
+      {(pub.abstract || abstractSource) && (
         <details className={styles.abstractDisclosure}>
           <summary>Abstract</summary>
-          <p className={styles.abstract}>{pub.abstract}</p>
+          {abstractSource ? (
+            <div className={styles.abstract}>
+              {pub.abstract && <p>{pub.abstract}</p>}
+              <p>
+                <a href={abstractSource.url}>{pub.abstract ? "Source abstract" : "Read the abstract at the source"}</a>
+                {abstractSource.licenseUrl && (
+                  <>
+                    {" · "}
+                    <a href={abstractSource.licenseUrl}>Creative Commons license</a>
+                  </>
+                )}
+              </p>
+            </div>
+          ) : (
+            <p className={styles.abstract}>{pub.abstract}</p>
+          )}
         </details>
       )}
     </article>

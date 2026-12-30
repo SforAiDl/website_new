@@ -2,13 +2,14 @@ import { readFile, writeFile } from "node:fs/promises";
 import { parseArgs } from "node:util";
 import { MEMBERS } from "../app/people/members.ts";
 import { PREPRINTS, PUBLICATIONS } from "../app/publications/archive.ts";
+import { importAbstract } from "./publication-abstracts.mjs";
 
 const reviewedFile = new URL("../app/publications/reviewed.json", import.meta.url);
 const defaultSince = "2026-01-01";
 const pageSize = 100;
 const workFields = [
   "id", "title", "doi", "type", "publication_date", "publication_date_precision", "authorships",
-  "primary_location", "locations", "is_retracted",
+  "primary_location", "locations", "is_retracted", "abstract_inverted_index",
 ];
 
 function cleanText(value = "") {
@@ -173,8 +174,16 @@ async function main() {
     }
   }
 
+  const worksById = new Map(works.map((work) => [work.id.split("/").at(-1), work]));
+  const proposals = await Promise.all(additions.map(async (entry) => ({
+    ...entry,
+    ...await importAbstract(entry, worksById.get(entry.id)),
+  })));
+  const abstractCount = proposals.filter((entry) => entry.abstract).length;
+
   console.log(`Scanned ${works.length} OpenAlex records since ${since} for ${roster.length}/${MEMBERS.length} current members.`);
   console.log(`${additions.length} proposed additions, ${alreadyListed.length} already listed, ${possibleUpgrades.length} possible preprint upgrades.`);
+  console.log(`Imported ${abstractCount} abstracts and added source links for ${proposals.length - abstractCount} other proposals.`);
   for (const [label, entries] of [["Add", additions], ["Already listed", alreadyListed], ["Verify preprint upgrade", possibleUpgrades]]) {
     for (const entry of entries) {
       const names = entry.authors.filter((author) => author.member).map((author) => author.name);
@@ -183,7 +192,7 @@ async function main() {
   }
   if (!propose || additions.length === 0) return;
 
-  reviewed.publications.push(...additions);
+  reviewed.publications.push(...proposals);
   reviewed.publications.sort((left, right) => right.date.localeCompare(left.date) || left.id.localeCompare(right.id));
   await writeFile(reviewedFile, `${JSON.stringify(reviewed, null, 2)}\n`);
   console.log("Wrote the proposed entries to app/publications/reviewed.json for review.");
