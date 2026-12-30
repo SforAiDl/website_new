@@ -31,10 +31,7 @@
         "url:openalex.org/W7224276991"
       ],
       "abstract": "We compare diffusion-based and autoregressive language models under CheckList-style perturbations. We frame semantics-preserving perturbations as potentially containing an off-manifold component and hypothesise that diffusion denoising can reduce the resulting output change relative to autoregressive decoding. We evaluate eight instruction-tuned 7-9B models (three diffusion, five autoregressive) across sentiment, QQP, and SQuAD using behavioural pass rates and a perturbation coefficient that measures output change relative to input change. Results are task-dependent. Behaviourally, diffusion gains 18.2 and 11.0 points overall on QQP and SQuAD, while autoregressive models perform better on the sentiment and SQuAD invariance slices. On QQP, the all-model coefficient ratio does not favour diffusion ( ̂γ AR / ̂α Diff ≈ 0.91); excluding two autoregressive models with strong label-prior effects as a diagnostic sensitivity analysis yields 1.23 overall and 1.48 on invariance tests. Diffusion also performs worse on perturbations that should change the output. Thus, the observed stability differences are task-conditional, and because the empirical diffusion coefficients exceed one, the experiments do not directly validate the contraction assumption of our theoretical proposition. Data and code are available at: https://github.com/AarushRathore1729/dlm a r f inal.",
-      "abstractSource": {
-        "url": "https://doi.org/10.18653/2026.groundlm-1.51",
-        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
-      }
+      "abstractLicenseUrl": "https://creativecommons.org/licenses/by/4.0/"
     },
     {
       "id": "W7215076553",
@@ -81,9 +78,7 @@
         "arxiv:2609.39099",
         "url:openalex.org/W7215076553"
       ],
-      "abstractSource": {
-        "url": "https://arxiv.org/abs/2609.39099"
-      }
+      "summary": "The authors ask whether models that perform best on validation data still rank highest when the data distribution changes. Across several computational biology benchmarks, the curvature measures they tested sometimes tracked how much a model’s performance declined, but were unreliable for identifying which model would perform best on the shifted data. The study distinguishes estimating a model’s generalisation gap from choosing a model to deploy."
     },
     {
       "id": "W7205240740",
@@ -128,10 +123,7 @@
         "url:pub.uni-bielefeld.de/record/3019462"
       ],
       "abstract": "Modern deep neural networks are trained using error backpropagation, which requires sequential forward and backward computations across network layers. As these networks become deeper, this introduces limitations, since layer-wise updates are strictly interdependent and cannot proceed in parallel. These constraints restrict training procedures to data-parallel schemes, thereby prohibiting model-parallel training. We propose TreeProp, a variational learning framework that organizes network layers into a tree-structured hierarchy. During training, TreeProp replaces sequential forward computations and backward gradient propagation with hierarchical computations. This allows intermediate representations and learning signals to be constructed in time complexity of $\\mathcal{O}(\\log N)$ for a network of $N$ layers. To the best of our knowledge, TreeProp is the first architecture-agnostic learning algorithm for deep neural networks with logarithmic parallel time complexity for both forward computation and backward gradient propagation during training. Furthermore, we show that multiple valid paths through the hierarchy exist, such that TreeProp implicitly learns subnetworks with different effective depths, but without additional training effort. We evaluate TreeProp on vision classification and autoregressive language modeling, achieving comparable performance to conventional end-to-end training for a variety of tasks and outperforming previous contrastive training approaches. We further demonstrate the applicability of TreeProp to recurrent neural networks that otherwise rely on backpropagation through time.",
-      "abstractSource": {
-        "url": "https://arxiv.org/abs/2606.21497",
-        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
-      }
+      "abstractLicenseUrl": "https://creativecommons.org/licenses/by/4.0/"
     }
   ],
   "ignoredOpenAlexIds": []
