@@ -77,8 +77,7 @@
       "sourceIds": [
         "arxiv:2609.39099",
         "url:openalex.org/W7215076553"
-      ],
-      "summary": "The authors ask whether models that perform best on validation data still rank highest when the data distribution changes. Across several computational biology benchmarks, the curvature measures they tested sometimes tracked how much a model’s performance declined, but were unreliable for identifying which model would perform best on the shifted data. The study distinguishes estimating a model’s generalisation gap from choosing a model to deploy."
+      ]
     },
     {
       "id": "W7205240740",
