@@ -26,6 +26,8 @@ Run `npm run publications:sync` with Node.js 24 or later to check OpenAlex and p
 
 The site reads `app/publications/reviewed.json` for entries proposed by the sync. A reviewer should verify each candidate against its source and confirm it was authored during SAiDL membership. Remove ineligible entries from the PR and put their OpenAlex IDs in `ignoredOpenAlexIds` to avoid proposing them again. The sync reports possible preprint upgrades for manual review. It leaves the historical archive in `app/publications/archive.ts` available for hand edits.
 
+For each new proposal, the sync imports the OpenAlex abstract when it can confirm a CC BY or CC0 license for the source. Otherwise the Abstract dropdown links to the source paper. The PR includes any imported abstract and its license link for review.
+
 Keep the website changes and `.github/workflows/publications-sync.yml` together on `vercel`. In GitHub repository settings, set the default branch to `vercel` so GitHub can run the schedule from that branch. The workflow checks out `vercel` and targets it for review PRs. Enable **Allow GitHub Actions to create and approve pull requests** in repository settings for PR creation. A manual run defaults to the read-only scan. The Monday schedule opens a PR only when there are new candidates and no existing publications PR is open.
 
 ## Learn More
