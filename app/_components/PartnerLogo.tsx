@@ -7,9 +7,10 @@ interface PartnerLogoProps {
   alt: string;
   href: string;
   height?: string;
+  verticalOffset?: string;
 }
 
-export default function PartnerLogo({ src, alt, href, height }: PartnerLogoProps) {
+export default function PartnerLogo({ src, alt, href, height, verticalOffset }: PartnerLogoProps) {
   const [highlighted, setHighlighted] = useState(false);
 
   return (
@@ -21,7 +22,11 @@ export default function PartnerLogo({ src, alt, href, height }: PartnerLogoProps
       data-highlighted={highlighted}
       onClick={() => setHighlighted(true)}
     >
-      <img src={src} alt={alt} style={height ? { height } : undefined} />
+      <img
+        src={src}
+        alt={alt}
+        style={{ maxHeight: height, translate: verticalOffset ? `0 ${verticalOffset}` : undefined }}
+      />
     </a>
   );
 }

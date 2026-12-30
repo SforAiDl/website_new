@@ -3,18 +3,19 @@ import FadeIn from "./_components/FadeIn";
 import HeroReveal from "./_components/HeroReveal";
 import PartnerLogo from "./_components/PartnerLogo";
 
+// Adjust the visual center of marks with uneven shapes or padding.
 const PARTNERS = [
-  { src: "/assets/harvard_color_logo.png", alt: "Harvard", href: "https://www.harvard.edu/" },
-  { src: "/assets/brown_logo_color.png", alt: "Brown", href: "https://www.brown.edu/" },
+  { src: "/assets/harvard_color_logo.png", alt: "Harvard", href: "https://www.harvard.edu/", verticalOffset: "7%" },
+  { src: "/assets/brown_logo_color.png", alt: "Brown", href: "https://www.brown.edu/", verticalOffset: "-7%" },
   { src: "/assets/mila_logo_color.png", alt: "MILA", href: "https://mila.quebec/en", height: "64px" },
   { src: "/assets/google_logo_color.png", alt: "Google", href: "https://about.google/" },
   { src: "/assets/microsoft_logo_color.png", alt: "Microsoft", href: "https://www.microsoft.com/" },
-  { src: "/assets/mit_logo_color.png", alt: "MIT", href: "https://www.mit.edu/" },
+  { src: "/assets/mit_logo_color.png", alt: "MIT", href: "https://www.mit.edu/", verticalOffset: "5%" },
   { src: "/assets/adobe_logo_color.png", alt: "Adobe", href: "https://www.adobe.com/" },
-  { src: "/assets/amazon_logo_color.png", alt: "Amazon", href: "https://www.aboutamazon.com/", height: "32px" },
-  { src: "/assets/inria_logo_color.png", alt: "INRIA", href: "https://www.inria.fr/en" },
+  { src: "/assets/amazon_logo_color.png", alt: "Amazon", href: "https://www.aboutamazon.com/", height: "32px", verticalOffset: "15%" },
+  { src: "/assets/inria_logo_color.png", alt: "INRIA", href: "https://www.inria.fr/en", verticalOffset: "-20%" },
   { src: "/assets/cmu_logo_color.png", alt: "CMU", href: "https://www.cmu.edu/" },
-  { src: "/assets/yale_logo_color.png", alt: "Yale", href: "https://www.yale.edu/" },
+  { src: "/assets/yale_logo_color.png", alt: "Yale", href: "https://www.yale.edu/", verticalOffset: "-7%" },
 ];
 
 const NEWS_ITEMS = [
