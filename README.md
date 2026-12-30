@@ -20,6 +20,14 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Publication sync
+
+Run `npm run publications:sync` with Node.js 24 or later to check OpenAlex and print candidates without writing to the archive. It scans from January 2026 by default. Pass `-- --since YYYY-MM-DD` to use a different date locally. Add confirmed OpenAlex author IDs and, when known, join dates to the current roster in `app/people/members.ts`. A free `OPENALEX_API_KEY` is optional locally and gives the weekly workflow its own rate limit when added as a GitHub Actions secret.
+
+The site reads `app/publications/reviewed.json` for entries proposed by the sync. A reviewer should verify each candidate against its source and confirm it was authored during SAiDL membership. Remove ineligible entries from the PR and put their OpenAlex IDs in `ignoredOpenAlexIds` to avoid proposing them again. The sync reports possible preprint upgrades for manual review. It leaves the historical archive in `app/publications/archive.ts` available for hand edits.
+
+Keep the website changes and `.github/workflows/publications-sync.yml` together on `vercel`. In GitHub repository settings, set the default branch to `vercel` so GitHub can run the schedule from that branch. The workflow checks out `vercel` and targets it for review PRs. Enable **Allow GitHub Actions to create and approve pull requests** in repository settings for PR creation. A manual run defaults to the read-only scan. The Monday schedule opens a PR only when there are new candidates and no existing publications PR is open.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:

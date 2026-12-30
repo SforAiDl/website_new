@@ -1,0 +1,75 @@
+name: Sync publications
+
+on:
+  schedule:
+    - cron: '17 3 * * 1'
+  workflow_dispatch:
+    inputs:
+      open_pr:
+        description: Open a PR for the proposed entries
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: publications-sync
+  cancel-in-progress: false
+
+env:
+  WEBSITE_BRANCH: vercel
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ env.WEBSITE_BRANCH }}
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+
+      - name: Find publications
+        env:
+          OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
+          OPEN_PR: ${{ github.event_name == 'schedule' || inputs.open_pr }}
+        run: |
+          if [[ "$OPEN_PR" == 'true' ]]; then
+            node scripts/sync-publications.mjs --propose
+          else
+            node scripts/sync-publications.mjs
+          fi
+
+      - name: Open review PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          data_file=app/publications/reviewed.json
+          if git diff --quiet -- "$data_file"; then
+            exit 0
+          fi
+
+          open_pr=$(gh pr list --base "$WEBSITE_BRANCH" --state open --limit 100 \
+            --json headRefName,url --jq '.[] | select(.headRefName | startswith("automation/publications-")) | .url')
+          if [[ -n "$open_pr" ]]; then
+            printf 'A publications PR is already open. Review %s\n' "$open_pr"
+            exit 0
+          fi
+
+          branch="automation/publications-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          git switch -c "$branch"
+          git -c user.name='github-actions[bot]' \
+            -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit -m 'Propose publication updates' -- "$data_file"
+          git push origin "$branch"
+          gh pr create --base "$WEBSITE_BRANCH" --head "$branch" \
+            --title 'Review new publications' --body-file - <<'BODY'
+          OpenAlex matched these papers to current SAiDL members. Please check the author, venue, paper status, and whether the work was authored during membership before merging.
+
+          Remove any entries that should not appear and add their OpenAlex IDs to `ignoredOpenAlexIds` in `app/publications/reviewed.json` to prevent repeat suggestions. The workflow log includes any possible preprint upgrades for manual review.
+          BODY
