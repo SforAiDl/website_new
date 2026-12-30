@@ -1,4 +1,125 @@
 {
-  "publications": [],
+  "publications": [
+    {
+      "id": "W7215076553",
+      "title": "A Generalisation Signal Need Not Be a Model-Selection Signal",
+      "authors": [
+        {
+          "name": "Aditya Nagarsekar",
+          "member": true
+        },
+        {
+          "name": "M P Ashish Bhat",
+          "member": false
+        },
+        {
+          "name": "Aadi Nesarkar",
+          "member": false
+        },
+        {
+          "name": "Vrishti Godhwani",
+          "member": false
+        },
+        {
+          "name": "Rahul Yedida",
+          "member": false
+        },
+        {
+          "name": "Aditya Challa",
+          "member": false
+        },
+        {
+          "name": "Sravan Danda",
+          "member": false
+        },
+        {
+          "name": "Snehanshu Saha",
+          "member": false
+        }
+      ],
+      "date": "2026-09-30",
+      "url": "https://arxiv.org/abs/2609.39099",
+      "venue": "arXiv",
+      "kind": "preprint",
+      "sourceIds": [
+        "arxiv:2609.39099",
+        "url:openalex.org/W7215076553"
+      ]
+    },
+    {
+      "id": "W7205240740",
+      "title": "Breaking Chains with Trees: Model-Parallel Deep Learning with O(log N) Time Complexity",
+      "authors": [
+        {
+          "name": "Neeraj Mohan Sushma",
+          "member": false
+        },
+        {
+          "name": "Aditya Nagarsekar",
+          "member": true
+        },
+        {
+          "name": "Cabrel Teguemne Fokam",
+          "member": false
+        },
+        {
+          "name": "Robin Schiewer",
+          "member": false
+        },
+        {
+          "name": "Amit Kumar Pal",
+          "member": false
+        },
+        {
+          "name": "Anand Subramoney",
+          "member": false
+        },
+        {
+          "name": "David Kappel",
+          "member": false
+        }
+      ],
+      "date": "2026-06-19",
+      "url": "https://arxiv.org/abs/2606.21497",
+      "venue": "arXiv",
+      "kind": "preprint",
+      "sourceIds": [
+        "arxiv:2606.21497",
+        "url:openalex.org/W7205240740",
+        "url:pub.uni-bielefeld.de/record/3019462"
+      ]
+    },
+    {
+      "id": "W7224276991",
+      "title": "Robustness of Diffusion and Autoregressive Language Models to CheckList-Style Perturbations",
+      "authors": [
+        {
+          "name": "Aarush Rathore",
+          "member": true
+        },
+        {
+          "name": "Tirtharaj Dash",
+          "member": false
+        },
+        {
+          "name": "Lovekesh Vig",
+          "member": false
+        },
+        {
+          "name": "Ashwin Srinivasan",
+          "member": false
+        }
+      ],
+      "date": "2026-01-01",
+      "url": "https://doi.org/10.18653/2026.groundlm-1.51",
+      "venue": null,
+      "kind": "publication",
+      "sourceIds": [
+        "doi:10.18653/2026.groundlm-1.51",
+        "doi:10.48448/6jwa-d103",
+        "url:openalex.org/W7224276991"
+      ]
+    }
+  ],
   "ignoredOpenAlexIds": []
 }
